@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Nova Mahalle</title>
+<meta name="claude:search" content="Nova Mahalle: Türkçe bir mahalle ve şehir kurma oyunu. Yol çizer, ev, dükkân, okul, hastane ve park kurar, otobüs hattı açar, 20 seviye boyunca mahalleyi büyütürsün. Renkli, üç boyutlu, telefona göre dikey city builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe3a4;touch-action:none;overscroll-behavior:none}
+canvas{display:block;outline:none;touch-action:none;-webkit-user-select:none;user-select:none}
+#ac{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#cfe3a4;color:#26343f;font:600 17px/1.5 "Avenir Next",Avenir,system-ui,sans-serif}
+#ac img{width:132px;height:132px;border-radius:30px}h1{margin:0;font-size:38px;line-height:1.05;color:#a93f20}p{margin:0;max-width:30ch}
+progress{width:min(280px,80vw);height:14px;appearance:none;-webkit-appearance:none;border:0;border-radius:7px;overflow:hidden;background:#fffaf0}
+progress::-webkit-progress-bar{background:#fffaf0}progress::-webkit-progress-value{background:#db5f3b}progress::-moz-progress-bar{background:#db5f3b}
+</style></head><body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="ac"><img src="ikon.png" alt=""><h1>Nova Mahalle</h1><progress id="cubuk" max="1" value="0"></progress><p id="yazi" role="status">Yükleniyor…</p><p id="not">İlk açılışta yaklaşık 65 MB iner. Wi-Fi iyi olur.</p></div>
+<script src="index.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),son=m=>{$('yazi').textContent=m;$('cubuk').remove();$('not').remove()};
+const eksik=Engine.getMissingFeatures({threads:false});
+if(eksik.length)son('Bu tarayıcı oyunu açamıyor. Güncel Safari ya da Chrome ile dene.');
+else new Engine({args:[],canvasResizePolicy:2,executable:'index',focusCanvas:true,gdextensionLibs:[],fileSizes:{'index.pck':33013160,'index.wasm':32012415}}).startGame({onProgress:(a,b)=>{if(b>0&&$('cubuk')){$('cubuk').value=a/b;$('yazi').textContent=a<b?`Yükleniyor… %${Math.floor(100*a/b)}`:'Mahalle hazırlanıyor…'}}})
+ .then(()=>$('ac').remove(),h=>{console.error(h);son('Oyun açılamadı. Sayfayı yenileyip yeniden dene.')});
+}
+</script></body></html>
