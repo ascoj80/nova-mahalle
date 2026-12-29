@@ -20,7 +20,7 @@ progress::-webkit-progress-bar{background:#fffaf0}progress::-webkit-progress-val
 const $=i=>document.getElementById(i),son=m=>{$('yazi').textContent=m;$('cubuk').remove();$('not').remove()};
 const eksik=Engine.getMissingFeatures({threads:false});
 if(eksik.length)son('Bu tarayıcı oyunu açamıyor. Güncel Safari ya da Chrome ile dene.');
-else new Engine({args:[],canvasResizePolicy:2,executable:'index',focusCanvas:true,gdextensionLibs:[],fileSizes:{'index.pck':26422288,'index.wasm':32012415}}).startGame({onProgress:(a,b)=>{if(b>0&&$('cubuk')){$('cubuk').value=a/b;$('yazi').textContent=a<b?`Yükleniyor… %${Math.floor(100*a/b)}`:'Mahalle hazırlanıyor…'}}})
+else new Engine({args:[],canvasResizePolicy:2,executable:'index',focusCanvas:true,gdextensionLibs:[],fileSizes:{'index.pck':33732208,'index.wasm':32012415}}).startGame({onProgress:(a,b)=>{if(b>0&&$('cubuk')){$('cubuk').value=a/b;$('yazi').textContent=a<b?`Yükleniyor… %${Math.floor(100*a/b)}`:'Mahalle hazırlanıyor…'}}})
  .then(()=>$('ac').remove(),h=>{console.error(h);son('Oyun açılamadı. Sayfayı yenileyip yeniden dene.')});
 }
 </script></body></html>
